@@ -1,7 +1,7 @@
 # Native Suite
 
-> [!NOTE]
-> Native Suite is a rewrite of [Native Suite](https://github.com/Senexis/RedM-Native-Suite). Its API is new, so resources made for v1 need to be updated to use it.
+> [!IMPORTANT]
+> Native Suite was released as a mostly complete but also somewhat work-in-progress manner due to the upcoming holidays. Feel free to use, improve, or learn from it. Some resources might contain bugs outside of known issues or beta labels.
 
 ## Overview
 
