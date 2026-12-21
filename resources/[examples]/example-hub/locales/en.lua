@@ -1,0 +1,31 @@
+-- The hub example's own texts: the sample coupons, the tile's rank line and what
+-- the commands print
+
+return {
+    rank = "Rank {rank}",
+    use = "Use",
+    usedTooltip = "You used this coupon.",
+    usedPrint = "You used {name}.",
+    noCoupon = "There is no coupon {number}.",
+    added = "Added {name}.",
+    cleared = "Removed every coupon.",
+    stableName = "Stable Coupon",
+    stableDescription = "50% off one horse at any stable.",
+    stableLocation = "Use it at any stable.",
+    stableTooltip = "Expires in 2 days",
+    tailorName = "Tailor Coupon",
+    tailorDescription = "One free hat from the catalogue.",
+    tailorLocation = "Use it at any tailor.",
+    tailorTooltip = "A gift for reaching Rank 10",
+    fenceName = "Fence Coupon",
+    fenceDescription = "25% more for stolen goods at the fence.",
+    fenceLocked = "Reach Rank 20 to use this coupon.",
+    fenceTooltip = "Locked until Rank 20",
+    ammoName = "Ammo Coupon",
+    ammoDescription = "A box of fire arrows at any general store.",
+    ammoLocation = "Use it at any general store.",
+    ammoTooltip = "Expires in 6 hours",
+    extraName = "Bonus Coupon {number}",
+    extraDescription = "An extra coupon added with /hub add.",
+    extraTooltip = "Added by command",
+}

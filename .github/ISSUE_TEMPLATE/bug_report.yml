@@ -1,0 +1,172 @@
+name: Bug report
+description: Something in a suite resource doesn't work as documented.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please check the [documentation](https://senexis.github.io/RedM-Native-Suite/) and the [open issues](https://github.com/Senexis/RedM-Native-Suite/issues) first, and fill in as much as you can below: a bug that can be reproduced gets fixed much sooner.
+
+        The suite's resources only show the game's UI. Buying, saving, rewards and other game logic are up to the resource that uses them (or the examples), so a bug in that logic belongs in that resource's own repository.
+
+  - type: dropdown
+    id: resources
+    attributes:
+      label: Resources
+      description: Which resources show the bug? Pick every one that is involved.
+      multiple: true
+      options:
+        - native-lib
+        - native-shop
+        - native-catalog
+        - native-abilities
+        - native-business
+        - native-crafting
+        - native-emotes
+        - native-fasttravel
+        - native-honor
+        - native-hud
+        - native-leaderboard
+        - native-location
+        - native-map
+        - native-objectives
+        - native-playstyle
+        - native-quickselect
+        - native-rank
+        - native-rewards
+        - native-roles
+        - native-satchel
+        - native-stats
+        - native-tithing
+        - native-translate
+        - native-locker
+        - native-wanted
+        - native-huntmap
+        - native-ledger
+        - native-documents
+        - native-minigames
+        - native-bounties
+        - native-missioninfo
+        - native-playermenu
+        - native-inspect
+        - native-fishing
+        - native-camera
+        - native-death
+        - native-lobby
+        - native-hub
+        - native-shelf
+        - An example (base-demos or an example-* resource)
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The suite version from the release you installed, or the `version` line in any suite `fxmanifest.lua`. When running from source, give the commit instead.
+      placeholder: 1.2.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installation
+      description: How the suite is installed on your server.
+      options:
+        - Split zip (each resource on its own)
+        - All-in-one zip (native-suite)
+        - From source (a clone of this repository)
+    validations:
+      required: true
+
+  - type: input
+    id: server-build
+    attributes:
+      label: Server build
+      description: The server artifact build number, shown in the server console when it starts.
+      placeholder: "12345"
+    validations:
+      required: true
+
+  - type: input
+    id: game-build
+    attributes:
+      label: Game build
+      description: The game build the server enforces (`sv_enforceGameBuild` in `server.cfg`), or "default" when it isn't set.
+      placeholder: "1491"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: client-channel
+    attributes:
+      label: RedM update channel
+      description: The update channel of the RedM client you tested with (Settings in the RedM main menu).
+      options:
+        - Release
+        - Beta
+        - Latest (unstable)
+        - Not sure
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug. Screenshots or a short video help a lot with UI bugs.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: What should have happened instead, ideally with a link to the documentation page that describes it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact steps, starting from a fresh join, that make the bug happen.
+      placeholder: |
+        1. ensure native-lib, native-shop and example-general-store
+        2. Join the server and type /store
+        3. Scroll down to the second row and press Enter
+        4. The menu stops responding
+    validations:
+      required: true
+
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The smallest piece of your resource's code that shows the bug (the menu, handle or event handler involved), or "Examples only" when it happens with the examples alone.
+      render: lua
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output
+      description: |
+        Everything the F8 console and the server console printed around the bug, with the resource's debug and trace convars on: `setr <resource>_debug 1` and `setr <resource>_trace 1`, such as `setr native_shop_debug 1` and `setr native_shop_trace 1` (see [Debugging](https://senexis.github.io/RedM-Native-Suite/lib/guide/debugging)). When a resource has a state command and its UI stops responding, add its output too, such as `/native_shop state`.
+      render: shell
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Other resources that could be involved (frameworks, inventories, other UI resources), whether it happens for every player, and anything you already tried.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the open and closed issues, and this bug hasn't been reported yet.
+          required: true
+        - label: The bug still happens on the latest release (or the latest main, when running from source).
+          required: true

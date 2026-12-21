@@ -1,0 +1,46 @@
+name: Documentation
+description: Something on the documentation website is wrong, unclear or missing.
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the [documentation](https://senexis.github.io/RedM-Native-Suite/)! Small fixes are also welcome as a pull request: every page has an "Edit this page on GitHub" link at the bottom.
+
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The link to the page, or the pages, it's about.
+      placeholder: https://senexis.github.io/RedM-Native-Suite/shop/guide/quick-start
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Wrong (the page doesn't match what the resource does)
+        - Unclear or hard to follow
+        - Missing (a key, method, event or setting isn't documented)
+        - A broken link or example
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What's wrong?
+      description: What the page says now, and what it should say or explain instead.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The suite version you're using, when the page doesn't match what the resource does.
+      placeholder: 1.2.0

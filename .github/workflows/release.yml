@@ -1,0 +1,151 @@
+# Cuts a release of the whole suite by hand (Actions > Release > Run workflow): raises the one
+# version every fxmanifest.lua shares by the chosen level, adds every pull request merged since the
+# last release to docs/CHANGELOG.md with the resources it changes, tags the commit and publishes a
+# GitHub release with three zips: the suite's resources split, as one all-in-one resource, and the
+# examples. Pull requests that change no resource are left out of the changelog, and so is any pull
+# request labeled release:skip.
+# See docs/releases.md.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      level:
+        description: Version bump
+        type: choice
+        options: [minor, patch, major]
+        default: minor
+      notes:
+        description: Extra changelog line (optional)
+        type: string
+        required: false
+
+# Labels belong to issues, so creating them needs issues: write
+permissions:
+  contents: write
+  issues: write
+  pull-requests: read
+
+# Releases run one at a time, so two runs never take the same version
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Install Lua 5.4
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lua5.4
+
+      - name: Make sure the skip label exists
+        run: gh label create "release:skip" --force --color CCCCCC --description "Leave this pull request out of the next release changelog"
+
+      - name: Collect the changes
+        env:
+          INPUT_NOTES: ${{ inputs.notes }}
+        run: |
+          last="$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)"
+          if [ -n "$last" ]; then
+            echo "Changes since $last"
+            git rev-list "$last..HEAD" > "$RUNNER_TEMP/commits.txt"
+          else
+            echo "No earlier release: every change"
+            git rev-list HEAD > "$RUNNER_TEMP/commits.txt"
+          fi
+
+          # Pull requests whose merge commit is new since the last release, oldest first
+          gh pr list --state merged --base main --limit 500 \
+            --json number,mergedAt,mergeCommit \
+            --jq 'sort_by(.mergedAt) | .[] | "\(.mergeCommit.oid) \(.number)"' > "$RUNNER_TEMP/merged.txt"
+
+          : > "$RUNNER_TEMP/notes.md"
+          while read -r oid number <&3; do
+            grep -qx "$oid" "$RUNNER_TEMP/commits.txt" || continue
+
+            if gh pr view "$number" --json labels --jq '.labels[].name' | grep -qx "release:skip"; then
+              echo "#$number: labeled release:skip, left out"
+              continue
+            fi
+
+            # The merge commit against main before it: the pull request's changes. Read from git,
+            # as the API refuses diffs over 20000 lines
+            git diff --name-only "$oid^1" "$oid" > "$RUNNER_TEMP/changed.txt"
+            changes="$(lua5.4 tools/release.lua changes < "$RUNNER_TEMP/changed.txt")"
+            if [ -z "$changes" ]; then
+              echo "#$number: changes no resource, left out"
+              continue
+            fi
+
+            echo "#$number: in the changelog ($changes)"
+            RELEASE_CHANGES="$changes" \
+            RELEASE_TITLE="$(gh pr view "$number" --json title --jq .title)" \
+            RELEASE_NUMBER="$number" \
+            RELEASE_URL="$(gh pr view "$number" --json url --jq .url)" \
+            RELEASE_BODY="$(gh pr view "$number" --json body --jq .body)" \
+              lua5.4 tools/release.lua notes "$RUNNER_TEMP/notes.md"
+          done 3< "$RUNNER_TEMP/merged.txt"
+
+          if [ -n "$INPUT_NOTES" ]; then
+            RELEASE_TITLE="$INPUT_NOTES" lua5.4 tools/release.lua notes "$RUNNER_TEMP/notes.md"
+          fi
+
+          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then
+            echo "::error::Nothing to release: no pull request since ${last:-the start} changed a resource. Give a changelog line to release anyway."
+            exit 1
+          fi
+
+          cat "$RUNNER_TEMP/notes.md"
+
+      - name: Decide the version
+        id: plan
+        env:
+          LEVEL: ${{ inputs.level }}
+        run: |
+          version="$(lua5.4 tools/release.lua bump "$LEVEL")"
+          echo "Bump ($LEVEL): $version"
+
+          if git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+            echo "::error::Tag v$version already exists"
+            exit 1
+          fi
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Write the changelog
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: lua5.4 tools/release.lua changelog "$VERSION" "$RUNNER_TEMP/notes.md"
+
+      - name: Commit, tag & push
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- docs/CHANGELOG.md '*fxmanifest.lua'
+          git commit -m "Release $VERSION"
+          git tag -a "v$VERSION" -m "Release $VERSION"
+          git push origin HEAD:main "v$VERSION"
+
+      - name: Package the resources
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: lua5.4 tools/release.lua package "$VERSION" > "$RUNNER_TEMP/zips.txt"
+
+      - name: Publish the release
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          mapfile -t zips < "$RUNNER_TEMP/zips.txt"
+          gh release create "v$VERSION" "${zips[@]}" --verify-tag --title "$(lua5.4 tools/release.lua title "$VERSION")" --notes-file "$RUNNER_TEMP/notes.md"

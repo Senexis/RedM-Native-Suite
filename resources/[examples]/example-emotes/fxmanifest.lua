@@ -1,0 +1,29 @@
+fx_version "cerulean"
+game "rdr3"
+rdr3_warning "I acknowledge that this is a prerelease build of RedM, and I am aware my resources *will* become incompatible once RedM ships."
+lua54 "yes"
+
+name "example-emotes"
+description "Emote wheel example for native-emotes"
+author "Senexis"
+repository "https://github.com/Senexis/RedM-Native-Suite"
+version "1.2.0"
+
+dependencies {
+    "native-lib",
+    "native-shop",
+    "native-emotes",
+}
+
+client_scripts {
+    "@native-lib/client/init.lua",
+    "@native-shop/client/api.lua",
+    "@native-emotes/client/api.lua",
+    "namespace.lua",
+    "config.lua",
+    "client/peds.lua",
+    "client/reactions.lua",
+    "client/spins.lua",
+    "client/main.lua",
+    "client/manage.lua",
+}

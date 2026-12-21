@@ -1,0 +1,9 @@
+resources/native-shop/client/names/
+luac.out
+.claude/worktrees/
+dist/
+node_modules/
+docs/site/.vitepress/cache/
+docs/site/.vitepress/dist/
+test-results/
+tests/**/*.tmp.lua

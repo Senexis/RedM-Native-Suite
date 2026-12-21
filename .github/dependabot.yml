@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # The docs site's build tools (VitePress, Vue, Vite)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      docs-site:
+        patterns:
+          - "*"
+
+  # The actions the CI, docs and release workflows use
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://senexis.github.io/RedM-Native-Suite/
+    about: Installation, guides and the full API reference of every suite resource.
+  - name: Debugging guide
+    url: https://senexis.github.io/RedM-Native-Suite/lib/guide/debugging
+    about: The debug and trace convars and state commands that show why something doesn't work.

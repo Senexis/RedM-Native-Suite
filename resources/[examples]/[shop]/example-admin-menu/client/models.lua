@@ -1,0 +1,523 @@
+-- The models the admin menu lists to pick from, by group: each model's name and
+-- what the menu calls it, from femga's RDR3 Discoveries. Anything not listed can
+-- still be typed by name
+
+local Admin <const> = ExampleAdminMenu.Admin
+
+-- The weapons, by kind
+Admin.WEAPONS = {
+    {
+        label = "Revolvers",
+        models = {
+            { "weapon_revolver_cattleman", "Cattleman Revolver" },
+            { "weapon_revolver_cattleman_mexican", "Mexican Cattleman Revolver" },
+            { "weapon_revolver_doubleaction", "Double-Action Revolver" },
+            { "weapon_revolver_doubleaction_gambler", "Gambler's Double-Action Revolver" },
+            { "weapon_revolver_lemat", "LeMat Revolver" },
+            { "weapon_revolver_navy", "Navy Revolver" },
+            { "weapon_revolver_navy_crossover", "Crossover Navy Revolver" },
+            { "weapon_revolver_schofield", "Schofield Revolver" },
+        },
+    },
+    {
+        label = "Pistols",
+        models = {
+            { "weapon_pistol_m1899", "M1899 Pistol" },
+            { "weapon_pistol_mauser", "Mauser Pistol" },
+            { "weapon_pistol_semiauto", "Semi-Automatic Pistol" },
+            { "weapon_pistol_volcanic", "Volcanic Pistol" },
+        },
+    },
+    {
+        label = "Repeaters",
+        models = {
+            { "weapon_repeater_carbine", "Carbine Repeater" },
+            { "weapon_repeater_evans", "Evans Repeater" },
+            { "weapon_repeater_henry", "Litchfield Repeater" },
+            { "weapon_repeater_winchester", "Lancaster Repeater" },
+        },
+    },
+    {
+        label = "Rifles",
+        models = {
+            { "weapon_rifle_boltaction", "Bolt Action Rifle" },
+            { "weapon_rifle_elephant", "Elephant Rifle" },
+            { "weapon_rifle_springfield", "Springfield Rifle" },
+            { "weapon_rifle_varmint", "Varmint Rifle" },
+        },
+    },
+    {
+        label = "Sniper Rifles",
+        models = {
+            { "weapon_sniperrifle_carcano", "Carcano Rifle" },
+            { "weapon_sniperrifle_rollingblock", "Rolling Block Rifle" },
+        },
+    },
+    {
+        label = "Shotguns",
+        models = {
+            { "weapon_shotgun_doublebarrel", "Double-Barreled Shotgun" },
+            { "weapon_shotgun_doublebarrel_exotic", "Rare Double-Barreled Shotgun" },
+            { "weapon_shotgun_pump", "Pump-Action Shotgun" },
+            { "weapon_shotgun_repeating", "Repeating Shotgun" },
+            { "weapon_shotgun_sawedoff", "Sawed-Off Shotgun" },
+            { "weapon_shotgun_semiauto", "Semi-Automatic Shotgun" },
+        },
+    },
+    {
+        label = "Bows",
+        models = {
+            { "weapon_bow", "Bow" },
+            { "weapon_bow_improved", "Improved Bow" },
+        },
+    },
+    {
+        label = "Melee",
+        models = {
+            { "weapon_melee_knife", "Hunting Knife" },
+            { "weapon_melee_knife_horror", "Horror Knife" },
+            { "weapon_melee_knife_jawbone", "Jawbone Knife" },
+            { "weapon_melee_knife_rustic", "Rustic Knife" },
+            { "weapon_melee_knife_trader", "Trader Knife" },
+            { "weapon_melee_machete", "Machete" },
+            { "weapon_melee_machete_collector", "Collector's Machete" },
+            { "weapon_melee_machete_horror", "Horror Machete" },
+            { "weapon_melee_torch", "Torch" },
+        },
+    },
+    {
+        label = "Thrown",
+        models = {
+            { "weapon_melee_cleaver", "Cleaver" },
+            { "weapon_melee_hatchet", "Hatchet" },
+            { "weapon_melee_hatchet_double_bit", "Double Bit Hatchet" },
+            { "weapon_melee_hatchet_hunter", "Hunter Hatchet" },
+            { "weapon_thrown_bolas", "Bolas" },
+            { "weapon_thrown_bolas_hawkmoth", "Hawkmoth Bolas" },
+            { "weapon_thrown_bolas_intertwined", "Intertwined Bolas" },
+            { "weapon_thrown_bolas_ironspiked", "Ironspiked Bolas" },
+            { "weapon_thrown_dynamite", "Dynamite" },
+            { "weapon_thrown_molotov", "Fire Bottle" },
+            { "weapon_thrown_poisonbottle", "Poison Bottle" },
+            { "weapon_thrown_throwing_knives", "Throwing Knives" },
+            { "weapon_thrown_tomahawk", "Tomahawk" },
+            { "weapon_thrown_tomahawk_ancient", "Ancient Tomahawk" },
+        },
+    },
+    {
+        label = "Lassos",
+        models = {
+            { "weapon_lasso", "Lasso" },
+            { "weapon_lasso_reinforced", "Reinforced Lasso" },
+        },
+    },
+    {
+        label = "Tools",
+        models = {
+            { "weapon_kit_binoculars", "Binoculars" },
+            { "weapon_kit_binoculars_improved", "Improved Binoculars" },
+            { "weapon_kit_camera", "Camera" },
+            { "weapon_kit_camera_advanced", "Advanced Camera" },
+            { "weapon_kit_metal_detector", "Metal Detector" },
+            { "weapon_melee_davy_lantern", "Davy Lantern" },
+            { "weapon_melee_lantern_halloween", "Halloween Lantern" },
+            { "weapon_fishingrod", "Fishing Rod" },
+            { "weapon_moonshinejug_mp", "Moonshine Jug" },
+        },
+    },
+}
+
+-- The horses, by breed, then the story's horses and the rest
+Admin.HORSES = {
+    {
+        label = "American Paint",
+        models = {
+            { "a_c_horse_americanpaint_greyovero", "Gray Overo" },
+            { "a_c_horse_americanpaint_overo", "Overo" },
+            { "a_c_horse_americanpaint_splashedwhite", "Splashed White" },
+            { "a_c_horse_americanpaint_tobiano", "Tobiano" },
+        },
+    },
+    {
+        label = "American Standardbred",
+        models = {
+            { "a_c_horse_americanstandardbred_black", "Black" },
+            { "a_c_horse_americanstandardbred_buckskin", "Buckskin" },
+            { "a_c_horse_americanstandardbred_lightbuckskin", "Light Buckskin" },
+            { "a_c_horse_americanstandardbred_palominodapple", "Palomino Dapple" },
+            { "a_c_horse_americanstandardbred_silvertailbuckskin", "Silver Tail Buckskin" },
+        },
+    },
+    {
+        label = "Andalusian",
+        models = {
+            { "a_c_horse_andalusian_darkbay", "Dark Bay" },
+            { "a_c_horse_andalusian_perlino", "Perlino" },
+            { "a_c_horse_andalusian_rosegray", "Rose Gray" },
+        },
+    },
+    {
+        label = "Appaloosa",
+        models = {
+            { "a_c_horse_appaloosa_blacksnowflake", "Black Snowflake" },
+            { "a_c_horse_appaloosa_blanket", "Blanket" },
+            { "a_c_horse_appaloosa_brownleopard", "Brown Leopard" },
+            { "a_c_horse_appaloosa_fewspotted_pc", "Few Spotted (Special)" },
+            { "a_c_horse_appaloosa_leopard", "Leopard" },
+            { "a_c_horse_appaloosa_leopardblanket", "Leopard Blanket" },
+        },
+    },
+    {
+        label = "Arabian",
+        models = {
+            { "a_c_horse_arabian_black", "Black" },
+            { "a_c_horse_arabian_grey", "Gray" },
+            { "a_c_horse_arabian_redchestnut", "Red Chestnut" },
+            { "a_c_horse_arabian_redchestnut_pc", "Red Chestnut (Special)" },
+            { "a_c_horse_arabian_rosegreybay", "Rose Gray Bay" },
+            { "a_c_horse_arabian_warpedbrindle_pc", "Warped Brindle (Special)" },
+            { "a_c_horse_arabian_white", "White" },
+        },
+    },
+    {
+        label = "Ardennes",
+        models = {
+            { "a_c_horse_ardennes_bayroan", "Bay Roan" },
+            { "a_c_horse_ardennes_irongreyroan", "Iron Gray Roan" },
+            { "a_c_horse_ardennes_strawberryroan", "Strawberry Roan" },
+        },
+    },
+    {
+        label = "Belgian Draft",
+        models = {
+            { "a_c_horse_belgian_blondchestnut", "Blond Chestnut" },
+            { "a_c_horse_belgian_mealychestnut", "Mealy Chestnut" },
+        },
+    },
+    {
+        label = "Breton",
+        models = {
+            { "a_c_horse_breton_grullodun", "Grullo Dun" },
+            { "a_c_horse_breton_mealydapplebay", "Mealy Dapple Bay" },
+            { "a_c_horse_breton_redroan", "Red Roan" },
+            { "a_c_horse_breton_sealbrown", "Seal Brown" },
+            { "a_c_horse_breton_sorrel", "Sorrel" },
+            { "a_c_horse_breton_steelgrey", "Steel Gray" },
+        },
+    },
+    {
+        label = "Criollo",
+        models = {
+            { "a_c_horse_criollo_baybrindle", "Bay Brindle" },
+            { "a_c_horse_criollo_bayframeovero", "Bay Frame Overo" },
+            { "a_c_horse_criollo_blueroanovero", "Blue Roan Overo" },
+            { "a_c_horse_criollo_dun", "Dun" },
+            { "a_c_horse_criollo_marblesabino", "Marble Sabino" },
+            { "a_c_horse_criollo_sorrelovero", "Sorrel Overo" },
+        },
+    },
+    {
+        label = "Dutch Warmblood",
+        models = {
+            { "a_c_horse_dutchwarmblood_chocolateroan", "Chocolate Roan" },
+            { "a_c_horse_dutchwarmblood_sealbrown", "Seal Brown" },
+            { "a_c_horse_dutchwarmblood_sootybuckskin", "Sooty Buckskin" },
+        },
+    },
+    {
+        label = "Gypsy Cob",
+        models = {
+            { "a_c_horse_gypsycob_palominoblagdon", "Palomino Blagdon" },
+            { "a_c_horse_gypsycob_piebald", "Piebald" },
+            { "a_c_horse_gypsycob_skewbald", "Skewbald" },
+            { "a_c_horse_gypsycob_splashedbay", "Splashed Bay" },
+            { "a_c_horse_gypsycob_splashedpiebald", "Splashed Piebald" },
+            { "a_c_horse_gypsycob_whiteblagdon", "White Blagdon" },
+        },
+    },
+    {
+        label = "Hungarian Half-Bred",
+        models = {
+            { "a_c_horse_hungarianhalfbred_darkdapplegrey", "Dark Dapple Gray" },
+            { "a_c_horse_hungarianhalfbred_flaxenchestnut", "Flaxen Chestnut" },
+            { "a_c_horse_hungarianhalfbred_liverchestnut", "Liver Chestnut" },
+            { "a_c_horse_hungarianhalfbred_piebaldtobiano", "Piebald Tobiano" },
+        },
+    },
+    {
+        label = "Kentucky Saddler",
+        models = {
+            { "a_c_horse_kentuckysaddle_black", "Black" },
+            { "a_c_horse_kentuckysaddle_buttermilkbuckskin_pc", "Buttermilk Buckskin (Special)" },
+            { "a_c_horse_kentuckysaddle_chestnutpinto", "Chestnut Pinto" },
+            { "a_c_horse_kentuckysaddle_grey", "Gray" },
+            { "a_c_horse_kentuckysaddle_silverbay", "Silver Bay" },
+        },
+    },
+    {
+        label = "Kladruber",
+        models = {
+            { "a_c_horse_kladruber_black", "Black" },
+            { "a_c_horse_kladruber_cremello", "Cremello" },
+            { "a_c_horse_kladruber_dapplerosegrey", "Dapple Rose Gray" },
+            { "a_c_horse_kladruber_grey", "Gray" },
+            { "a_c_horse_kladruber_silver", "Silver" },
+            { "a_c_horse_kladruber_white", "White" },
+        },
+    },
+    {
+        label = "Missouri Fox Trotter",
+        models = {
+            { "a_c_horse_missourifoxtrotter_amberchampagne", "Amber Champagne" },
+            { "a_c_horse_missourifoxtrotter_blacktovero", "Black Tovero" },
+            { "a_c_horse_missourifoxtrotter_blueroan", "Blue Roan" },
+            { "a_c_horse_missourifoxtrotter_buckskinbrindle", "Buckskin Brindle" },
+            { "a_c_horse_missourifoxtrotter_dapplegrey", "Dapple Gray" },
+            { "a_c_horse_missourifoxtrotter_sablechampagne", "Sable Champagne" },
+            { "a_c_horse_missourifoxtrotter_silverdapplepinto", "Silver Dapple Pinto" },
+        },
+    },
+    {
+        label = "Morgan",
+        models = {
+            { "a_c_horse_morgan_bay", "Bay" },
+            { "a_c_horse_morgan_bayroan", "Bay Roan" },
+            { "a_c_horse_morgan_flaxenchestnut", "Flaxen Chestnut" },
+            { "a_c_horse_morgan_liverchestnut_pc", "Liver Chestnut (Special)" },
+            { "a_c_horse_morgan_palomino", "Palomino" },
+        },
+    },
+    {
+        label = "Mustang",
+        models = {
+            { "a_c_horse_mustang_blackovero", "Black Overo" },
+            { "a_c_horse_mustang_buckskin", "Buckskin" },
+            { "a_c_horse_mustang_chestnuttovero", "Chestnut Tovero" },
+            { "a_c_horse_mustang_goldendun", "Golden Dun" },
+            { "a_c_horse_mustang_grullodun", "Grullo Dun" },
+            { "a_c_horse_mustang_reddunovero", "Red Dun Overo" },
+            { "a_c_horse_mustang_tigerstripedbay", "Tiger Striped Bay" },
+            { "a_c_horse_mustang_wildbay", "Wild Bay" },
+        },
+    },
+    {
+        label = "Nokota",
+        models = {
+            { "a_c_horse_nokota_blueroan", "Blue Roan" },
+            { "a_c_horse_nokota_reversedappleroan", "Reverse Dapple Roan" },
+            { "a_c_horse_nokota_whiteroan", "White Roan" },
+        },
+    },
+    {
+        label = "Norfolk Roadster",
+        models = {
+            { "a_c_horse_norfolkroadster_black", "Black" },
+            { "a_c_horse_norfolkroadster_dappledbuckskin", "Dappled Buckskin" },
+            { "a_c_horse_norfolkroadster_piebaldroan", "Piebald Roan" },
+            { "a_c_horse_norfolkroadster_rosegrey", "Rose Gray" },
+            { "a_c_horse_norfolkroadster_speckledgrey", "Speckled Gray" },
+            { "a_c_horse_norfolkroadster_spottedtricolor", "Spotted Tricolor" },
+        },
+    },
+    {
+        label = "Shire",
+        models = {
+            { "a_c_horse_shire_darkbay", "Dark Bay" },
+            { "a_c_horse_shire_lightgrey", "Light Gray" },
+            { "a_c_horse_shire_ravenblack", "Raven Black" },
+        },
+    },
+    {
+        label = "Suffolk Punch",
+        models = {
+            { "a_c_horse_suffolkpunch_redchestnut", "Red Chestnut" },
+            { "a_c_horse_suffolkpunch_sorrel", "Sorrel" },
+        },
+    },
+    {
+        label = "Tennessee Walker",
+        models = {
+            { "a_c_horse_tennesseewalker_blackrabicano", "Black Rabicano" },
+            { "a_c_horse_tennesseewalker_chestnut", "Chestnut" },
+            { "a_c_horse_tennesseewalker_dapplebay", "Dapple Bay" },
+            { "a_c_horse_tennesseewalker_flaxenroan", "Flaxen Roan" },
+            { "a_c_horse_tennesseewalker_goldpalomino_pc", "Gold Palomino (Special)" },
+            { "a_c_horse_tennesseewalker_mahoganybay", "Mahogany Bay" },
+            { "a_c_horse_tennesseewalker_redroan", "Red Roan" },
+        },
+    },
+    {
+        label = "Thoroughbred",
+        models = {
+            { "a_c_horse_thoroughbred_blackchestnut", "Black Chestnut" },
+            { "a_c_horse_thoroughbred_bloodbay", "Blood Bay" },
+            { "a_c_horse_thoroughbred_brindle", "Brindle" },
+            { "a_c_horse_thoroughbred_dapplegrey", "Dapple Gray" },
+            { "a_c_horse_thoroughbred_reversedappleblack", "Reverse Dapple Black" },
+        },
+    },
+    {
+        label = "Turkoman",
+        models = {
+            { "a_c_horse_turkoman_black", "Black" },
+            { "a_c_horse_turkoman_chestnut", "Chestnut" },
+            { "a_c_horse_turkoman_darkbay", "Dark Bay" },
+            { "a_c_horse_turkoman_gold", "Gold" },
+            { "a_c_horse_turkoman_grey", "Gray" },
+            { "a_c_horse_turkoman_perlino", "Perlino" },
+            { "a_c_horse_turkoman_silver", "Silver" },
+        },
+    },
+    {
+        label = "Gang Horses",
+        models = {
+            { "a_c_horse_gang_bill", "Bill's Horse" },
+            { "a_c_horse_gang_charles", "Charles's Horse" },
+            { "a_c_horse_gang_charles_endlesssummer", "Charles's Horse, Endless Summer" },
+            { "a_c_horse_gang_dutch", "Dutch's Horse" },
+            { "a_c_horse_gang_hosea", "Hosea's Horse" },
+            { "a_c_horse_gang_javier", "Javier's Horse" },
+            { "a_c_horse_gang_john", "John's Horse" },
+            { "a_c_horse_john_endlesssummer", "John's Horse, Endless Summer" },
+            { "a_c_horse_gang_karen", "Karen's Horse" },
+            { "a_c_horse_gang_kieran", "Kieran's Horse" },
+            { "a_c_horse_gang_lenny", "Lenny's Horse" },
+            { "a_c_horse_gang_micah", "Micah's Horse" },
+            { "a_c_horse_gang_sadie", "Sadie's Horse" },
+            { "a_c_horse_gang_sadie_endlesssummer", "Sadie's Horse, Endless Summer" },
+            { "a_c_horse_gang_sean", "Sean's Horse" },
+            { "a_c_horse_gang_trelawney", "Trelawny's Horse" },
+            { "a_c_horse_gang_uncle", "Uncle's Horse" },
+            { "a_c_horse_gang_uncle_endlesssummer", "Uncle's Horse, Endless Summer" },
+        },
+    },
+    {
+        label = "Donkeys, Mules & More",
+        models = {
+            { "a_c_donkey_01", "Donkey" },
+            { "a_c_horsemule_01", "Mule" },
+            { "a_c_horsemulepainted_01", "Painted Mule" },
+            { "a_c_horse_buell_warvets", "Buell" },
+            { "a_c_horse_eagleflies", "Eagle Flies's Horse" },
+            { "a_c_horse_murfreebrood_mange_01", "Mangy Horse" },
+            { "a_c_horse_murfreebrood_mange_02", "Mangy Horse II" },
+            { "a_c_horse_murfreebrood_mange_03", "Mangy Horse III" },
+            { "a_c_horse_winter02_01", "Winter Horse" },
+        },
+    },
+}
+
+-- The vehicles, by kind; trains are left out, as they only run on the tracks
+Admin.VEHICLES = {
+    {
+        label = "Wagons",
+        models = {
+            { "wagon02x", "Wagon" },
+            { "wagon03x", "Farm Wagon" },
+            { "wagon04x", "Freight Wagon" },
+            { "wagon05x", "Covered Wagon" },
+            { "wagon05x_2", "Covered Wagon II" },
+            { "wagon06x", "Open Wagon" },
+            { "wagondairy01x", "Dairy Wagon" },
+            { "wagondoc01x", "Doctor's Wagon" },
+            { "wagontraveller01x", "Traveler's Wagon" },
+            { "wagonwork01x", "Work Wagon" },
+            { "wagonarmoured01x", "Armored Wagon" },
+            { "wagonCircus01x", "Circus Wagon" },
+            { "wagonCircus02x", "Circus Wagon II" },
+            { "wagonPrison01x", "Prison Wagon" },
+            { "policewagon01x", "Police Wagon" },
+            { "policeWagongatling01x", "Police Gatling Wagon" },
+            { "bountywagon01x", "Bounty Wagon" },
+            { "supplywagon", "Supply Wagon" },
+            { "supplywagon2", "Supply Wagon II" },
+            { "ArmySupplyWagon", "Army Supply Wagon" },
+            { "chuckwagon000x", "Chuckwagon" },
+            { "chuckwagon002x", "Chuckwagon II" },
+            { "coal_wagon", "Coal Wagon" },
+            { "logwagon", "Log Wagon" },
+            { "logwagon2", "Log Wagon II" },
+            { "oilWagon01x", "Oil Wagon" },
+            { "oilWagon02x", "Oil Wagon II" },
+            { "utilliwag", "Utility Wagon" },
+            { "warwagon2", "War Wagon" },
+            { "gatchuck", "Gatling Chuckwagon" },
+            { "gatchuck_2", "Gatling Chuckwagon II" },
+            { "smuggler02", "Smuggler's Wagon" },
+        },
+    },
+    {
+        label = "Coaches & Buggies",
+        models = {
+            { "coach2", "Coach" },
+            { "coach3", "Coach II" },
+            { "coach4", "Coach III" },
+            { "coach5", "Coach IV" },
+            { "coach6", "Coach V" },
+            { "stagecoach001x", "Stagecoach" },
+            { "stagecoach002x", "Stagecoach II" },
+            { "stagecoach003x", "Stagecoach III" },
+            { "stagecoach004x", "Stagecoach IV" },
+            { "stagecoach004_2x", "Stagecoach IV, Second Style" },
+            { "stagecoach005x", "Stagecoach V" },
+            { "stagecoach006x", "Stagecoach VI" },
+            { "buggy01", "Buggy" },
+            { "buggy02", "Buggy II" },
+            { "buggy03", "Buggy III" },
+        },
+    },
+    {
+        label = "Carts",
+        models = {
+            { "cart01", "Cart" },
+            { "cart02", "Cart II" },
+            { "cart03", "Cart III" },
+            { "cart04", "Cart IV" },
+            { "cart05", "Cart V" },
+            { "cart06", "Cart VI" },
+            { "cart07", "Cart VII" },
+            { "cart08", "Cart VIII" },
+            { "huntercart01", "Hunter's Cart" },
+        },
+    },
+    {
+        label = "Boats",
+        models = {
+            { "canoe", "Canoe" },
+            { "canoeTreeTrunk", "Dugout Canoe" },
+            { "pirogue", "Pirogue" },
+            { "pirogue2", "Pirogue II" },
+            { "rowboat", "Rowboat" },
+            { "rowboatSwamp", "Swamp Rowboat" },
+            { "rowboatSwamp02", "Swamp Rowboat II" },
+            { "skiff", "Skiff" },
+            { "keelboat", "Keelboat" },
+            { "horseBoat", "Horse Boat" },
+            { "boatsteam02x", "Steamboat" },
+            { "turbineboat", "Turbine Boat" },
+            { "TugBoat2", "Tugboat" },
+            { "tugboat3", "Tugboat II" },
+            { "rcBoat", "Toy Boat" },
+            { "ship_guama02", "Guarma Ship" },
+            { "ship_nbdGuama", "Guarma Ship II" },
+            { "ship_nbdGuama2", "Guarma Ship III" },
+        },
+    },
+    {
+        label = "Mounted Guns",
+        models = {
+            { "gatling_gun", "Gatling Gun" },
+            { "gatlingMaxim02", "Maxim Gun" },
+            { "breach_cannon", "Breach Cannon" },
+            { "hotchkiss_cannon", "Hotchkiss Cannon" },
+        },
+    },
+    {
+        label = "Other",
+        models = {
+            { "armoredCar01x", "Armored Car" },
+            { "armoredCar03x", "Armored Car II" },
+            { "hotAirBalloon01", "Hot Air Balloon" },
+        },
+    },
+}

@@ -1,0 +1,14 @@
+# StyLua settings for every Lua file. Format with `lua5.4 tools/format.lua`, not stylua directly.
+syntax = "CfxLua"
+# No real line width limit (StyLua needs one): long strings and calls stay on one line.
+column_width = 1000
+line_endings = "Unix"
+indent_type = "Spaces"
+indent_width = 4
+quote_style = "AutoPreferDouble"
+call_parentheses = "Always"
+collapse_simple_statement = "Never"
+space_after_function_names = "Never"
+
+[sort_requires]
+enabled = false

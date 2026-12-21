@@ -1,0 +1,339 @@
+# Changelog
+
+Every release of the suite, newest first. The release workflow writes each entry from the
+pull requests merged since the release before it; see [releases](releases.md).
+
+## 1.2.0 - 2026-11-01
+
+- native-stats, examples: Show the stats level icon from level 2 and trace page focus ([#237](https://github.com/Senexis/RedM-Native-Suite/pull/237))
+- native-business: Use the game's own stew pot lines only ([#238](https://github.com/Senexis/RedM-Native-Suite/pull/238))
+- native-objectives, examples: Objectives: sound and fastFade keys ([#239](https://github.com/Senexis/RedM-Native-Suite/pull/239))
+- native-rewards, examples: Rewards: round 1 fixes from the in-game answers ([#240](https://github.com/Senexis/RedM-Native-Suite/pull/240))
+- native-satchel, examples: Satchel: round 1 fixes from the in-game answers ([#241](https://github.com/Senexis/RedM-Native-Suite/pull/241))
+- native-leaderboard, native-lib, examples: Leaderboard: close standings again after the pause menu, block the radar key ([#242](https://github.com/Senexis/RedM-Native-Suite/pull/242))
+- native-crafting, native-emotes, native-quickselect, native-satchel, examples: Run own and all handlers for a resource's own events; quick select probes ([#243](https://github.com/Senexis/RedM-Native-Suite/pull/243))
+- native-shop, examples: Add number badges to menu rows ([#244](https://github.com/Senexis/RedM-Native-Suite/pull/244))
+  - New row key `number`: a 1-99 number badge on the right of text, stepper, stable and saddle rows, clamped with a warning outside that range.
+  - `count = true` and `count = "deep"` now show the count as a number badge on rows that support one.
+- native-shop: Hide the number badge at 0 or less ([#245](https://github.com/Senexis/RedM-Native-Suite/pull/245))
+  - A row's `number` of 0 or less hides its badge; only numbers above 99 are clamped, with a warning.
+- native-lib, native-satchel, examples: Satchel: write streamed rows in place instead of adding fields again (SA51) ([#246](https://github.com/Senexis/RedM-Native-Suite/pull/246))
+- native-quickselect, examples: Quick select: letting go on an item selects it (QS43); log three test sets ([#247](https://github.com/Senexis/RedM-Native-Suite/pull/247))
+- native-shop, examples: Show every count in the examples as a number badge ([#248](https://github.com/Senexis/RedM-Native-Suite/pull/248))
+  - Number badges no longer warn in debug mode alongside the tick or saddle, which sit beside them.
+- native-leaderboard, native-lib, native-satchel, examples: Satchel and leaderboard fixes from the latest in-game answers ([#249](https://github.com/Senexis/RedM-Native-Suite/pull/249))
+- native-leaderboard, native-lib, examples: Leaderboard hold context and pause relaunch, satchel water notice ([#251](https://github.com/Senexis/RedM-Native-Suite/pull/251))
+- examples: Playstyle: log the answered test set, remove /test_playstyle ([#252](https://github.com/Senexis/RedM-Native-Suite/pull/252))
+- native-leaderboard: Hold the leaderboard on INPUT_SELECT_RADAR_MODE, the game's own standings key ([#253](https://github.com/Senexis/RedM-Native-Suite/pull/253))
+- native-leaderboard, native-satchel: Satchel fields written in place, pause menu kept off script-opened leaderboards ([#254](https://github.com/Senexis/RedM-Native-Suite/pull/254))
+- native-satchel, examples: Close the satchel when a resource that gave it items stops ([#255](https://github.com/Senexis/RedM-Native-Suite/pull/255))
+- native-lib, native-roles, examples: Roles: act on the in-game answers (RO1-RO61) ([#258](https://github.com/Senexis/RedM-Native-Suite/pull/258))
+- native-locker, examples: Rename native-weapon-locker to native-locker ([#259](https://github.com/Senexis/RedM-Native-Suite/pull/259))
+  - The weapon locker is now `native-locker` (global `NativeLocker`, convars `native_locker_*`). Rename `native-weapon-locker` in your `server.cfg` and fxmanifests.
+- native-shop, examples: Remove the auto-repeat speed-up and the Repeat Speed setting ([#260](https://github.com/Senexis/RedM-Native-Suite/pull/260))
+- native-shop, examples: Remove auto-repeat on held left and right ([#261](https://github.com/Senexis/RedM-Native-Suite/pull/261))
+- native-abilities, native-honor, native-rank, examples: Show the abilities loadout, rank bar and honor bar from game load ([#262](https://github.com/Senexis/RedM-Native-Suite/pull/262))
+- native-rank: Take the rank bar's default name from the server ([#263](https://github.com/Senexis/RedM-Native-Suite/pull/263))
+- native-location, examples: Add native-location and example-location: the game's location bar ([#264](https://github.com/Senexis/RedM-Native-Suite/pull/264))
+  - New resource `native-location`: shows the game's location bar with a place name picture, a line and a duration.
+  - New example `example-location`: shows the location bar with Red Dead Online's own rules.
+- examples: Call the location example's unnamed natives by hash ([#265](https://github.com/Senexis/RedM-Native-Suite/pull/265))
+  - Fixed: example-location no longer throws an error each frame on start.
+- native-location, examples: Read the volume natives' 0 as false in the location example ([#266](https://github.com/Senexis/RedM-Native-Suite/pull/266))
+  - Fixed: example-location named Central Union Railroad Camp almost everywhere.
+- examples: Make the location example's volumes without names ([#267](https://github.com/Senexis/RedM-Native-Suite/pull/267))
+  - Fixed: `/location state` in example-location threw when no region held the player.
+- examples: Don't count a town arrival while the screen is faded out ([#268](https://github.com/Senexis/RedM-Native-Suite/pull/268))
+  - Fixed: example-location missed the town arrival after a teleport into town.
+- native-lib: Add NativeLib.SetWalletHidden to hide the empty wallet display ([#269](https://github.com/Senexis/RedM-Native-Suite/pull/269))
+- native-wanted, examples: Add native-wanted and example-wanted: the game's wanted display ([#270](https://github.com/Senexis/RedM-Native-Suite/pull/270))
+  - New resource `native-wanted`: the game's wanted display (the law's messages and the bounty hunter warning), with a setter for each property.
+  - New example `example-wanted`: Red Dead Online's wanted steps, shown without making the player wanted.
+- native-translate, examples: Add the translation overlay's minigame page (poker hands) to native-translate ([#271](https://github.com/Senexis/RedM-Native-Suite/pull/271))
+  - native-translate: new `minigame` layout, the game's poker hands chart, with a `deck` key (card set 1-9 or a texture dictionary) that can be changed while the page is open.
+  - native-translate: a page warns about keys its layout doesn't show.
+- native-missioninfo, examples: Add native-missioninfo and example-missioninfo: the game's mission info screen ([#272](https://github.com/Senexis/RedM-Native-Suite/pull/272))
+  - Added native-missioninfo: the game's mission info screen, with a setter for each of its properties, the lobby panel's timers and posse count, and Ready Up and profile prompt events.
+  - Added example-missioninfo: a mission briefing and a lobby countdown with Ready Up.
+- native-hud, examples: Add the match screens to native-hud: countdown splash, transitions, corona title ([#273](https://github.com/Senexis/RedM-Native-Suite/pull/273))
+- native-bounties, examples: Add native-bounties and example-bounties: the game's bounty board ([#274](https://github.com/Senexis/RedM-Native-Suite/pull/274))
+- native-death, examples: Add native-death and example-death: the game's MP death screen ([#275](https://github.com/Senexis/RedM-Native-Suite/pull/275))
+- native-minigames, examples: Add native-minigames and example-minigames: the table game HUD ([#277](https://github.com/Senexis/RedM-Native-Suite/pull/277))
+- native-lobby, examples: Add native-lobby and example-lobby: the game's pre-match lobbies menu ([#276](https://github.com/Senexis/RedM-Native-Suite/pull/276))
+  - Add native-lobby: the game's pre-match lobbies menu, with its teams, players, player options, game options, outfits, Ready Up, timers and leave alerts.
+  - Add example-lobby: a team shootout lobby with sample players, a start countdown and Join Team.
+- native-death, native-hud, native-minigames, examples: Format the death, HUD and minigames files ([#279](https://github.com/Senexis/RedM-Native-Suite/pull/279))
+- native-camera, native-fishing, native-inspect, examples: Add native-inspect, native-fishing and native-camera with their examples ([#278](https://github.com/Senexis/RedM-Native-Suite/pull/278))
+- native-huntmap, native-ledger, examples: Add native-huntmap and native-ledger with their examples ([#280](https://github.com/Senexis/RedM-Native-Suite/pull/280))
+- native-hud, examples: Add native-hud's countdown circle part ([#281](https://github.com/Senexis/RedM-Native-Suite/pull/281))
+  - native-hud: new `circle` part and `hud:SetCircle(text)` for the generic MP HUD's countdown circle.
+  - example-hud: `/huddemo circle`.
+- native-hud, examples: Add the capitale counter to native-hud ([#282](https://github.com/Senexis/RedM-Native-Suite/pull/282))
+  - native-hud: the `capitale` part shows the game's capitale icon with any text beside it (`hud:SetCapitale(text)`), with or without a layout.
+  - example-hud: `/huddemo capitale` counts capitale up from 0/10 to 10/10.
+- native-hud, examples: Add the score stack to native-hud ([#283](https://github.com/Senexis/RedM-Native-Suite/pull/283))
+  - native-hud: the score stack at the bottom right of the screen (`NativeHud.ShowStack`), with texts, time and meter rows you can add, change, move and remove one by one.
+  - example-hud: `/huddemo stack` and `/huddemo standings` show the score stack.
+- native-hud, examples: Add the bait counter to native-hud ([#284](https://github.com/Senexis/RedM-Native-Suite/pull/284))
+  - native-hud: the fishing bait counter, `NativeHud.GetBaitCounter()`, with a key per field and `Config.baitHudContext`.
+  - example-hud: `/huddemo bait` shows the bait counter with a tackle box, casting and a rod mode.
+- native-lobby, examples: Fill the lobby's side pages in native-lobby ([#285](https://github.com/Senexis/RedM-Native-Suite/pull/285))
+  - native-lobby fills the lobby's stable, starting inventory, weapon loadout, purchases, nominate, invites and invite players pages: a list per page (`SetHorses`, `SetItems`, `SetWeapons`, `SetPurchases`, `SetMissions`, `SetInvites`, `SetInvitees`), page tabs (`GetPage`) and loadout slots (`GetSlot`), with the new `tab`, `view`, `buy`, `inviteAll`, `profile` and `delete` events.
+  - example-lobby plays every side page.
+- native-lib, examples: Add the game's feed messages to NativeLib.Feed ([#286](https://github.com/Senexis/RedM-Native-Suite/pull/286))
+  - native-lib: The game's feed messages in NativeLib.Feed: shards, game updates, mission names, reticle messages, transactions, every toast kind, rank-up toasts and sticky alerts with buttons
+  - example-feed: A tour of every feed message with /feeddemo
+- native-lib, examples: Post every feed native, checked against the game's scripts ([#287](https://github.com/Senexis/RedM-Native-Suite/pull/287))
+- native-lib, examples: Bring back every feed option from Senexis's research ([#288](https://github.com/Senexis/RedM-Native-Suite/pull/288))
+- native-abilities, native-bounties, native-business, native-camera, native-catalog, native-crafting, native-death, native-emotes, native-fasttravel, native-fishing, native-honor, native-hud, native-huntmap, native-inspect, native-leaderboard, native-ledger, native-lib, native-lobby, native-location, native-locker, native-map, native-minigames, native-missioninfo, native-objectives, native-playstyle, native-quickselect, native-rank, native-rewards, native-roles, native-satchel, native-shop, native-stats, native-tithing, native-translate, native-wanted, examples: Core cleanup: shared owned keys, export wrapper, UI-only fixes ([#289](https://github.com/Senexis/RedM-Native-Suite/pull/289))
+  - native-lib: `NativeLib.OwnedKeys` for keys several resources set, and `NativeLib.Consumers.AddExport`
+  - native-fasttravel: `TravelTo`, `IsTraveling` and the trip settings moved into example-fasttravel; the menu no longer refuses to open with `"traveling"`
+  - native-locker: the sidearm rule and the holster on open moved into example-locker (`requireSidearm` and `holsterOnOpen` are gone)
+  - native-shop: the keyboard's canceled status is now `"canceled"`
+  - native-translate: the catalog page layout is now `"catalog"`
+- native-abilities, native-bounties, native-business, native-camera, native-catalog, native-crafting, native-death, native-emotes, native-fasttravel, native-fishing, native-honor, native-hud, native-huntmap, native-inspect, native-leaderboard, native-ledger, native-lib, native-lobby, native-location, native-locker, native-map, native-minigames, native-missioninfo, native-objectives, native-playstyle, native-quickselect, native-rank, native-rewards, native-roles, native-satchel, native-shop, native-stats, native-tithing, native-translate, native-wanted: Share the suite API helpers through native-lib ([#290](https://github.com/Senexis/RedM-Native-Suite/pull/290))
+- native-abilities, native-bounties, native-business, native-camera, native-catalog, native-crafting, native-death, native-emotes, native-fasttravel, native-fishing, native-honor, native-hud, native-huntmap, native-inspect, native-leaderboard, native-ledger, native-lib, native-lobby, native-location, native-locker, native-map, native-minigames, native-missioninfo, native-objectives, native-playstyle, native-quickselect, native-rank, native-rewards, native-roles, native-satchel, native-shop, native-stats, native-tithing, native-translate, native-wanted: Load NativeLib in the suite API files for their shared helpers ([#291](https://github.com/Senexis/RedM-Native-Suite/pull/291))
+  - Suite API files now load native-lib into the resource that uses them, so that resource also gets the `NativeLib` global.
+
+## 1.1.0 - 2026-10-29
+
+- native-shop: native-shop core, basic demos and docs, built from the approved API spec ([#1](https://github.com/Senexis/RedM-Native-Suite/pull/1))
+- native-shop: Demos: rebuild for players, plus native-shop-showcase ([#4](https://github.com/Senexis/RedM-Native-Suite/pull/4))
+- native-shop: Format, lint, rename and document all Lua code ([#5](https://github.com/Senexis/RedM-Native-Suite/pull/5))
+- native-shop: Grey rows that lead to a resource that is not started ([#6](https://github.com/Senexis/RedM-Native-Suite/pull/6))
+- native-shop: Restructure the demos: grouped index, players example, merged train station, text rules ([#7](https://github.com/Senexis/RedM-Native-Suite/pull/7))
+- native-shop: Open any menu with a held key; the photo mode key opens the demos ([#8](https://github.com/Senexis/RedM-Native-Suite/pull/8))
+- native-shop: Clean up as a close does when the core or a card's owner stops ([#10](https://github.com/Senexis/RedM-Native-Suite/pull/10))
+- native-shop: Format launcher.lua ([#11](https://github.com/Senexis/RedM-Native-Suite/pull/11))
+- native-shop: Wait for conditions instead of fixed times ([#12](https://github.com/Senexis/RedM-Native-Suite/pull/12))
+- native-shop: Core: onscreen keyboard over the shop (NativeShop.keyboard) ([#13](https://github.com/Senexis/RedM-Native-Suite/pull/13))
+- native-shop: Keyboard: the game shop's text types, description and fonts ([#15](https://github.com/Senexis/RedM-Native-Suite/pull/15))
+- native-shop: Core: extra prompts, unseen items, empty tabs, first available focus ([#16](https://github.com/Senexis/RedM-Native-Suite/pull/16))
+- native-shop: Core: busy lock, recipe views, Info and Option switch views, catalogue prices ([#17](https://github.com/Senexis/RedM-Native-Suite/pull/17))
+- native-shop: Keyboard keeps the menu, extra prompts show, live session options, admin teleport floats ([#18](https://github.com/Senexis/RedM-Native-Suite/pull/18))
+- native-shop: Debug warning for extra prompts while walking ([#19](https://github.com/Senexis/RedM-Native-Suite/pull/19))
+- native-shop: Load a menu's textures before it shows; owned stamps on the tailor ([#23](https://github.com/Senexis/RedM-Native-Suite/pull/23))
+- native-shop: Menus with option lists show at once; stables use the game's Info prompt ([#24](https://github.com/Senexis/RedM-Native-Suite/pull/24))
+- native-shop: Catalog: the handheld catalog book (first build) ([#26](https://github.com/Senexis/RedM-Native-Suite/pull/26))
+- native-shop: Lean code, phase 1: shared core helpers; examples & demos without repeats ([#32](https://github.com/Senexis/RedM-Native-Suite/pull/32))
+- native-shop: Catalog & gunsmith: item database pictures, counter customization, gunsmith from the game's menus ([#31](https://github.com/Senexis/RedM-Native-Suite/pull/31))
+- native-shop: Lean code, phase 2: six new core methods; book, bridge & examples without repeats ([#33](https://github.com/Senexis/RedM-Native-Suite/pull/33))
+- native-shop: v1 style: names, comments, config and logging (notes 15-18) ([#34](https://github.com/Senexis/RedM-Native-Suite/pull/34))
+- native-shop: Catalog demo menu prices and item database descriptions ([#35](https://github.com/Senexis/RedM-Native-Suite/pull/35))
+- native-shop: Format fixes: StyLua-ignored regions, units in names ([#36](https://github.com/Senexis/RedM-Native-Suite/pull/36))
+- native-shop: CreateMenu docs: "Reusing" spelling ([#41](https://github.com/Senexis/RedM-Native-Suite/pull/41))
+  - `NativeShop.CreateMenu` docs: "Reusing" spelling
+- native-shop: Recover stalled menus, close on interrupts and black screens, turn shops off ([#38](https://github.com/Senexis/RedM-Native-Suite/pull/38))
+  - A shop menu that stopped responding after the UI refused a page change now recovers, with warnings and the new `native_shop_state` command for diagnosis.
+  - A failed shop launch no longer leaves a dead session that blocks later opens.
+  - Shops and catalog books close on interrupts (damage, death, combat, mounting, deep water, falling, black screens and more), each one switchable in `Config.interrupts` or per open.
+  - Handheld catalogs show the game's own reason when they can't open.
+  - New `NativeShop.Disable`, `NativeShop.Enable` and `NativeShop.IsDisabled` turn every shop and catalog off with a reason.
+  - Golden cores running out no longer close the catalog book as damage.
+- native-shop: Name the author & repository in every resource manifest ([#50](https://github.com/Senexis/RedM-Native-Suite/pull/50))
+  - Every resource manifest names its author and repository
+- native-shop: Tell the player why an interrupt closed a shop or book ([#55](https://github.com/Senexis/RedM-Native-Suite/pull/55))
+  - Shops and catalog books that an interrupt closes tell the player why, with the same game text shown when the handheld catalog can't open (not for damage or a black screen)
+  - `NativeShop.Disable(reason)` shows its reason when it closes an open shop or book
+- native-shop: Core permissions for menus, rows & prompts ([#54](https://github.com/Senexis/RedM-Native-Suite/pull/54))
+  - Permissions: `NativeShop.SetPermission` (an ace the core checks, or a yes or no of your own), and a `permission` key on menus, items and prompts that grays them out with the reason as the tooltip while it is denied
+  - `NativeShop.IsAllowed`, `NativeShop.CheckPermissions`, the server export `CheckPermissions` and the `permission` event
+  - The core now has a server script, so copy the whole `native-shop` folder when upgrading
+  - Admin menu and world states examples use the core's permissions
+- native-shop: Translations: language files, a language override & our own close notices ([#56](https://github.com/Senexis/RedM-Native-Suite/pull/56))
+  - Translations: resources keep their texts in `locales/<code>.lua`, and `NativeShop.GetText`, `NativeShop.Translate` and `NativeShop.ToString` show them in the player's language
+  - `NativeShop.SetLanguage` and `NativeShop.GetLanguage` pick the language of every resource's texts (the game's by default), with a `language` event, and the demos' Settings has a Language list
+  - Shops and books that won't open or that an interrupt closes show our own notices, now also for damage
+  - The admin menu and world states examples are in all 13 game languages
+- native-shop: Recover from failing items builders; fix the admin Resources crash ([#58](https://github.com/Senexis/RedM-Native-Suite/pull/58))
+  - A menu whose items builder fails no longer shows empty: the player stays on or goes back to the previous menu, with a notice, the error sound and a red tooltip on the row they pressed.
+  - Fixed the admin menu's Resources screen failing on resources without a description.
+- native-shop: Add a core menu search: Search row, Clear and No Results ([#60](https://github.com/Senexis/RedM-Native-Suite/pull/60))
+- native-shop: Show No Results grayed out, right under the Search row ([#61](https://github.com/Senexis/RedM-Native-Suite/pull/61))
+- native-shop: Core menu sort: Sort row with Direction, Clear and Relevance ([#62](https://github.com/Senexis/RedM-Native-Suite/pull/62))
+- native-shop: Let items builders wait, with Loading and Empty rows ([#66](https://github.com/Senexis/RedM-Native-Suite/pull/66))
+- native-shop: Texts by convention, plural forms and formats in the game's units ([#68](https://github.com/Senexis/RedM-Native-Suite/pull/68))
+- native-shop: Row checks and results: disabled reasons, option checks, handler results and errors ([#63](https://github.com/Senexis/RedM-Native-Suite/pull/63))
+  - Rows can say why they are disabled with `reason`, on items and prompts.
+  - Stepper options can be `{ label, permission, enabled, reason }`, so single options can be kept from use with a reason.
+  - `item:ShowResult(ok, text)` and `item:ClearResult()` show what a press did on its row, and row handlers can `return ok, text` to do the same.
+  - A row handler that raises an error now plays the error sound and says "Something went wrong." on its row.
+- native-shop: Add a core Filter row and an automatic search ([#65](https://github.com/Senexis/RedM-Native-Suite/pull/65))
+- native-shop: Add steps without history, back targets, focus per context, idle and close conditions ([#64](https://github.com/Senexis/RedM-Native-Suite/pull/64))
+- native-shop: Menu extension points: before events, every resource's events, row presets, feeds and performance warnings ([#67](https://github.com/Senexis/RedM-Native-Suite/pull/67))
+- native-shop: Make the interrupt and disabled notices fit any menu ([#69](https://github.com/Senexis/RedM-Native-Suite/pull/69))
+- native-shop: Value rows: toggles, number ranges, checked inputs, option details and debounce ([#70](https://github.com/Senexis/RedM-Native-Suite/pull/70))
+  - Toggle rows: `toggle = true` (or `{ on, off }` texts) with `value = true/false`. Shows the game's On/Off in the stepper's place; Select (labeled Enable/Disable) and left/right flip it.
+  - Number ranges: `range = { min, max, step, decimals, format }`, where `format` is a text with `{value}` or a format kind (`distance`, `speed`, `weight`, `percent`, `money`, ...) in the player's units. Snaps to steps, stops at the ends unless `wrap = true`.
+  - Input rows: `input = { title, description, placeholder, maxLength, type, min, max, required }`. Select (the game's Edit) shows the keyboard; the value shows as the right text.
+  - Checks: `validate = "integer" | "number" | "coords"` or a function in your resource that answers `false, reason` (it may wait, e.g. on a server; the shop is busy meanwhile). Refusals show in red on the row with the error sound. Coordinates reach `onChange` as a `vector3`/`vector4`.
+  - Option details: option tables take `description`, `tooltip` and `prompts`, shown while the option is chosen.
+  - `debounce = ms` on any stepping row runs `onChange` once the player stops (spanning `previous`), and at once when they leave the row, menu or shop.
+  - Every event of a value row carries `event.value`; change events add `text`.
+  - Value rows ask "before" change handlers like the other values.
+  - A disabled value row keeps its value (its arrows were already gray; left/right now do nothing and Adjust grays out unless it has `onAdjust`).
+  - Options, ranges, quantities, sliders and palettes share one stepping function; quantity stays its own key.
+  - Core texts (Enable, Disable and the check reasons) in all 13 languages.
+  - Docs site: new Value Rows page, plus Items, Options, Prompts, Checks & Results, Styles and Events. Demo: Interaction > Value Rows.
+- native-shop: Server actions: callbacks, serverAction rows, rate limits and audit ([#71](https://github.com/Senexis/RedM-Native-Suite/pull/71))
+- native-shop: Picker menus, Confirm & Ask dialogs, and canEnter/canLeave route guards ([#72](https://github.com/Senexis/RedM-Native-Suite/pull/72))
+- native-shop: Time handlers with GET_SYSTEM_TIME instead of os on the client ([#73](https://github.com/Senexis/RedM-Native-Suite/pull/73))
+- native-shop: Bound rows: stores, bound keys, two-way bind, polls and refresh triggers ([#74](https://github.com/Senexis/RedM-Native-Suite/pull/74))
+  - Stores: `NativeShop.CreateStore(data)` returns a table that remembers who read each key (tables inside it too) and updates them when you write to it. `pairs`, `ipairs`, `#` and the table library work on it; `NativeShop.ToPlain(store)` gives the plain data for natives, events and exports, and `NativeShop.IsStore(value)` checks one.
+  - Bound keys: any menu or item key that is not a handler can be a function (`label = function() return ... end`). It gets `menu`, `item` and `data`, has its value before the menu shows, and runs again only when a store key it read changes. Every change in a frame goes to the core as one patch per menu. Setting a key by hand ends its binding; `Update` can bind a key later.
+  - Two-way binding: `bind = "godMode"` (or a path such as `"audio.volume"`) on a value row shows the store's value and writes the player's changes into it. The store comes from the item's `store` key or its menu's.
+  - Polls: `store:Poll(key, read, intervalMs)` writes a native's value into the store, only while a menu that reads the key is on screen, and once right away when one shows.
+  - Items builders that read the store run again (keeping focus) when what they read changes while their menu is on screen.
+  - Refresh triggers: menu keys `refreshOn` (event names) and `refreshEvery` (ms, 100 or more) refresh the menu while it shows.
+  - Docs site: new Bound Rows page and a generated Stores reference, plus Menus, Value Rows, Prompts and API Basics. Demo: Content > Bound Rows. Credits: Vue's reactivity, the model for stores.
+- native-shop: Skip texture dictionaries that do not exist, and stop reading filter and search lists as images ([#75](https://github.com/Senexis/RedM-Native-Suite/pull/75))
+- native-shop: Fix the damage interrupt and make the combat interrupt reliable ([#76](https://github.com/Senexis/RedM-Native-Suite/pull/76))
+- native-shop: Prices on inventory rows, held buying, gold conversion and a command helper ([#77](https://github.com/Senexis/RedM-Native-Suite/pull/77))
+- native-shop: Restructure the demo menu into four groups with live controls ([#78](https://github.com/Senexis/RedM-Native-Suite/pull/78))
+  - The demos' index has four groups of 3 to 5 demos (Layout, Rows, Menus, Lists & Data), 17 demos instead of 30. Merged demos keep what each showed as rows, tabs or submenus: Checks & Results has an On the Server tab, Steps & Dialogs has Steps, Closing, Dialogs and Guards tabs, Events has After and Before tabs, Navigation splits into Open, Back & Home, Focus and Hide & Close, Search, Sort & Filter is one general store, Live & Bound keeps the by-hand version as a submenu, and Built Lists holds runtime menus, list states and presets.
+  - Scenes, Panels and the short Row Styles have control rows for every option (each effect's level and duration, warmth and climate, text lengths, each weapon bar, horse and stat bars, price parts and more). They write one shared sample store that every row's panel keys are bound to, so the page shows the combined result whatever row has focus, and a value set in Panels shows in Scenes too. Scenes get a toggle per panel and View rows where panels share a spot; the grid's tiles switch a panel with Select and the info boxes step with Toggle. Tall row styles and tiles change in place with prompts.
+  - Every priced demo row shows its price on the row (the core's inventory style) and in the footer; the hand-built confirm step is gone (purchases are held, never confirmed).
+  - Results come from handlers and `item:ShowResult` (Demo.Note is gone), on/off rows are toggles, counts and times use plural texts and `NativeShop.Format*`, and shared state lives in stores with bound keys.
+  - `/demos` replaces the `/shopdemo` commands, with `card`, `catalog [handheld, counter, shopkeeper]`, `item`, `pick`, `disable`, `enable` and `help` subcommands and chat suggestions. `/shopdemo_debug` is gone (Settings has Debug Warnings).
+  - Core: a bound key named `onHorse` is a value, not a handler, so it can be bound.
+- native-shop: Refuse to open a shop while an interrupt holds, and block attacking while a menu is open ([#81](https://github.com/Senexis/RedM-Native-Suite/pull/81))
+- native-shop: Pinned rows: keep rows first or last whatever the search, filter and sort do ([#82](https://github.com/Senexis/RedM-Native-Suite/pull/82))
+- native-shop: Units overrides over the game's units natives ([#83](https://github.com/Senexis/RedM-Native-Suite/pull/83))
+- native-shop: Row and prompt cooldowns ([#85](https://github.com/Senexis/RedM-Native-Suite/pull/85))
+- native-shop: Optimistic value changes with rollback, and Retry after failed server calls ([#87](https://github.com/Senexis/RedM-Native-Suite/pull/87))
+- native-shop: Put Retry on the prompt that made the failed call ([#88](https://github.com/Senexis/RedM-Native-Suite/pull/88))
+- native-shop: Server-opened menus: NativeShop.OpenFor, PickFor and CloseFor ([#89](https://github.com/Senexis/RedM-Native-Suite/pull/89))
+- native-shop: Send serverAction on every change of a text stepper too ([#90](https://github.com/Senexis/RedM-Native-Suite/pull/90))
+- native-shop: Rename the toast's action to interactionText, with the game's prompt text by default ([#91](https://github.com/Senexis/RedM-Native-Suite/pull/91))
+- native-shop: Turn the riding interrupt off by default ([#93](https://github.com/Senexis/RedM-Native-Suite/pull/93))
+- native-shop: Answer in the menu instead of with feed notices while a shop is open ([#94](https://github.com/Senexis/RedM-Native-Suite/pull/94))
+- native-shop: Busy menus, busy rows & progress ([#96](https://github.com/Senexis/RedM-Native-Suite/pull/96))
+- native-shop: Wait for the shop's UI app to be able to launch ([#97](https://github.com/Senexis/RedM-Native-Suite/pull/97))
+- native-shop: Menu keys allowWalking & interrupts, OpenFor in an open shop ([#98](https://github.com/Senexis/RedM-Native-Suite/pull/98))
+- native-shop: Menu keys orbitCamera & closeOnInterrupt ([#99](https://github.com/Senexis/RedM-Native-Suite/pull/99))
+- native-shop: Builder caching, prefetch & counts ([#100](https://github.com/Senexis/RedM-Native-Suite/pull/100))
+- native-shop: Remembered values and Restore Default for value rows ([#101](https://github.com/Senexis/RedM-Native-Suite/pull/101))
+- native-shop: Auto-repeat on held left/right, and a Type prompt on range and long options rows ([#102](https://github.com/Senexis/RedM-Native-Suite/pull/102))
+- native-shop: Core settings menu, with resources' own settings ([#103](https://github.com/Senexis/RedM-Native-Suite/pull/103))
+- native-shop: Detect idle with the game's input timer ([#104](https://github.com/Senexis/RedM-Native-Suite/pull/104))
+- native-shop: cache = true: keep built rows until cleared ([#106](https://github.com/Senexis/RedM-Native-Suite/pull/106))
+- native-shop: Live units updates and a language change after going back ([#107](https://github.com/Senexis/RedM-Native-Suite/pull/107))
+- native-shop: Fix auto-repeat: read held left/right in the frontend control group ([#108](https://github.com/Senexis/RedM-Native-Suite/pull/108))
+- native-shop: Cut the core's CPU and memory use while idle ([#109](https://github.com/Senexis/RedM-Native-Suite/pull/109))
+- native-shop: Fix auto-repeat: follow a held key across the frames it doesn't read pressed ([#110](https://github.com/Senexis/RedM-Native-Suite/pull/110))
+- native-shop: Cut the core's cost of scrolling, steppers and tabs ([#112](https://github.com/Senexis/RedM-Native-Suite/pull/112))
+- native-shop: Add native_shop_control_probe to test which controls need blocking ([#113](https://github.com/Senexis/RedM-Native-Suite/pull/113))
+- native-shop: Run handlers in one thread and cut the cost of big builds ([#114](https://github.com/Senexis/RedM-Native-Suite/pull/114))
+- native-shop: Search, filter and sort on lazy lists ([#116](https://github.com/Senexis/RedM-Native-Suite/pull/116))
+- native-shop: Keep a lazy list's focus under its Search, Filter and Sort rows ([#117](https://github.com/Senexis/RedM-Native-Suite/pull/117))
+- native-shop: Keep a lazy list's automatic Search row while its filter narrows it ([#118](https://github.com/Senexis/RedM-Native-Suite/pull/118))
+- native-shop: Rebuild the list when its size or a row's template changes ([#119](https://github.com/Senexis/RedM-Native-Suite/pull/119))
+- native-shop: Remove the native_shop_control_probe convar ([#120](https://github.com/Senexis/RedM-Native-Suite/pull/120))
+- native-shop: Give the core's generic modules hooks instead of shop calls ([#121](https://github.com/Senexis/RedM-Native-Suite/pull/121))
+- native-lib: Add native-lib, the suite's shared library ([#126](https://github.com/Senexis/RedM-Native-Suite/pull/126))
+- native-shop: Build native-shop on native-lib ([#127](https://github.com/Senexis/RedM-Native-Suite/pull/127))
+- native-abilities, examples: Add native-abilities: the game's ability card UI, decided on the server ([#123](https://github.com/Senexis/RedM-Native-Suite/pull/123))
+- native-hud: Add native-hud, the game's MP match HUD on native-lib ([#124](https://github.com/Senexis/RedM-Native-Suite/pull/124))
+- native-emotes, examples: Add native-emotes, the game's emote wheel on native-lib ([#125](https://github.com/Senexis/RedM-Native-Suite/pull/125))
+- native-abilities, native-emotes, native-hud, native-lib, native-shop, examples: Start the suite at version 1.0.0 with an empty changelog ([#128](https://github.com/Senexis/RedM-Native-Suite/pull/128))
+  - release:skip
+- examples: Rename hud-demos to example-hud ([#129](https://github.com/Senexis/RedM-Native-Suite/pull/129))
+- native-abilities: Fix the abilities app not opening, and close it when the resource stops ([#130](https://github.com/Senexis/RedM-Native-Suite/pull/130))
+- native-hud: Request the HUD's flow block by the game's hash ([#131](https://github.com/Senexis/RedM-Native-Suite/pull/131))
+- native-abilities: Answer the game's own launch of the abilities app ([#132](https://github.com/Senexis/RedM-Native-Suite/pull/132))
+- native-hud, examples: Never show the HUD's message with the timer, or a meter's text with its icon ([#133](https://github.com/Senexis/RedM-Native-Suite/pull/133))
+- native-hud: Write the HUD's other line empty each time the timer or message is set ([#134](https://github.com/Senexis/RedM-Native-Suite/pull/134))
+- native-emotes, native-lib, examples: Emote wheel: game-way favorites, Manage menu, NPC reactions, every RDO emote ([#135](https://github.com/Senexis/RedM-Native-Suite/pull/135))
+- native-emotes: Emote wheel: ask the game before equipping, equip again on a new ped ([#136](https://github.com/Senexis/RedM-Native-Suite/pull/136))
+- native-emotes, native-lib: Emote wheel: richer ped reactions with escalation ([#137](https://github.com/Senexis/RedM-Native-Suite/pull/137))
+- native-emotes: Emote wheel: walk while emoting, as the game plays emotes ([#138](https://github.com/Senexis/RedM-Native-Suite/pull/138))
+- native-emotes, native-lib: Emote wheel: put kit emotes in the inventory so the game plays them ([#139](https://github.com/Senexis/RedM-Native-Suite/pull/139))
+- native-emotes: Emote wheel: gun spinning, as Red Dead Online sets it up ([#140](https://github.com/Senexis/RedM-Native-Suite/pull/140))
+- native-emotes, examples: Emote Manage menu laid out as the game's, with Gun Spinning ([#141](https://github.com/Senexis/RedM-Native-Suite/pull/141))
+- native-emotes, native-lib, examples: Emote reactions: jolly emotes, threat outcomes, lasting flight ([#142](https://github.com/Senexis/RedM-Native-Suite/pull/142))
+- native-emotes, native-lib, examples: Emote Manage: equip + favor with star, gun spinning switch, brawls warn first ([#143](https://github.com/Senexis/RedM-Native-Suite/pull/143))
+- native-lib, native-rewards, native-shop, examples: Add native-rewards: the season pass page & Progress tile on native-lib ([#144](https://github.com/Senexis/RedM-Native-Suite/pull/144))
+- native-lib, native-satchel, native-shop, examples: Add native-satchel: the game's satchel on native-lib ([#145](https://github.com/Senexis/RedM-Native-Suite/pull/145))
+- native-hud, examples: HUD: the top right corner's two lines (helperTextfields), and HUDs without a layout ([#148](https://github.com/Senexis/RedM-Native-Suite/pull/148))
+- native-honor, examples: Add native-honor: the game's honor bar on native-lib ([#149](https://github.com/Senexis/RedM-Native-Suite/pull/149))
+- native-tithing, examples: Add native-tithing: the game's tithing panel on native-lib ([#152](https://github.com/Senexis/RedM-Native-Suite/pull/152))
+- native-catalog, native-lib, native-shop, examples: Move the catalog book into native-catalog, and the shop's examples into [examples]/[shop] ([#150](https://github.com/Senexis/RedM-Native-Suite/pull/150))
+- native-rank, examples: Add native-rank: the game's rank bar in the weapon wheel on native-lib ([#153](https://github.com/Senexis/RedM-Native-Suite/pull/153))
+- native-business, examples: Add native-business: the trader, stew pot and moonshine HUDs on native-lib ([#151](https://github.com/Senexis/RedM-Native-Suite/pull/151))
+- native-playstyle, examples: Add native-playstyle: the passive icon with the Defensive and Offensive playstyles ([#155](https://github.com/Senexis/RedM-Native-Suite/pull/155))
+- native-quickselect, examples: Add native-quickselect: the game's weapon & item wheels ([#156](https://github.com/Senexis/RedM-Native-Suite/pull/156))
+- native-objectives, examples: Add native-objectives: the game's objective line and its step dots on native-lib ([#154](https://github.com/Senexis/RedM-Native-Suite/pull/154))
+- native-leaderboard, examples: Add native-leaderboard: the game's match leaderboard, results screen and mini leaderboard on native-lib ([#157](https://github.com/Senexis/RedM-Native-Suite/pull/157))
+- native-lib, native-map, examples: Add native-map: blip cards, town cards, zone tags and the footer on the pause map ([#158](https://github.com/Senexis/RedM-Native-Suite/pull/158))
+- native-catalog, native-translate, examples: Add native-translate: the game's translation overlay, and the catalog's Read on it ([#159](https://github.com/Senexis/RedM-Native-Suite/pull/159))
+- examples: Objectives: the failed flash follows the game, drop the femga variant test ([#160](https://github.com/Senexis/RedM-Native-Suite/pull/160))
+- native-business, examples: Business: the trader's menu (the butcher table app) ([#161](https://github.com/Senexis/RedM-Native-Suite/pull/161))
+- native-fasttravel, native-lib, examples: Fast travel: native-fasttravel, the game's fast travel menu ([#162](https://github.com/Senexis/RedM-Native-Suite/pull/162))
+- native-weapon-locker, examples: Weapon locker: native-weapon-locker, the game's weapon locker ([#163](https://github.com/Senexis/RedM-Native-Suite/pull/163))
+- native-crafting, examples: Add native-crafting: the game's crafting menu ([#164](https://github.com/Senexis/RedM-Native-Suite/pull/164))
+- native-stats, examples: Add native-stats: the game's player stats screen ([#165](https://github.com/Senexis/RedM-Native-Suite/pull/165))
+- native-abilities, native-lib, native-rewards, native-roles, examples: Roles: native-roles, the game's role progression screens ([#166](https://github.com/Senexis/RedM-Native-Suite/pull/166))
+- native-business, examples: Business: the trader menu follows its scene file ([#167](https://github.com/Senexis/RedM-Native-Suite/pull/167))
+- examples: example-crafting: update an open campfire instead of refusing ([#168](https://github.com/Senexis/RedM-Native-Suite/pull/168))
+- native-objectives, examples: Objectives: post the line with the 13-slot struct the game's scripts keep ([#169](https://github.com/Senexis/RedM-Native-Suite/pull/169))
+- native-emotes: native-emotes: don't re-add a resource's emotes on a late start event ([#170](https://github.com/Senexis/RedM-Native-Suite/pull/170))
+- native-playstyle, examples: native-playstyle: load the game's MSMN text block for the Defensive/Offensive texts ([#171](https://github.com/Senexis/RedM-Native-Suite/pull/171))
+- native-quickselect, examples: native-quickselect: call the wheel's HUD natives by hash ([#172](https://github.com/Senexis/RedM-Native-Suite/pull/172))
+- native-map, examples: native-map: fix the pausemap coords crash, wait for a launched map, blip info test ([#173](https://github.com/Senexis/RedM-Native-Suite/pull/173))
+- native-crafting, native-emotes, native-fasttravel, native-leaderboard, native-lib, native-map, native-playstyle, native-quickselect, native-satchel, native-stats, native-weapon-locker: native-lib: Consumers.AddExports; no suite API re-sends on a late start event ([#174](https://github.com/Senexis/RedM-Native-Suite/pull/174))
+- native-weapon-locker: Weapon locker: fix the crash on equip (ticker struct sizes) ([#175](https://github.com/Senexis/RedM-Native-Suite/pull/175))
+- native-map, examples: native-map: give card blips map card info so the map focuses them ([#176](https://github.com/Senexis/RedM-Native-Suite/pull/176))
+- native-catalog, native-lib, native-playstyle, native-satchel, native-shop, native-weapon-locker: native-lib: one feed ticker and text block loader for every resource ([#177](https://github.com/Senexis/RedM-Native-Suite/pull/177))
+- native-abilities, native-crafting, native-fasttravel, native-leaderboard, native-lib, native-rewards, native-roles, native-satchel, native-stats, native-weapon-locker: native-lib: one app session loop for every app resource ([#178](https://github.com/Senexis/RedM-Native-Suite/pull/178))
+- native-catalog, native-emotes, native-leaderboard, native-lib, native-map, native-shop, native-weapon-locker, examples: Style: named natives by global, hash-only natives inline, style checker ([#179](https://github.com/Senexis/RedM-Native-Suite/pull/179))
+  - Natives are called by their global names wherever RedM has one.
+- examples: World states example: name every native call, no hashes in tables ([#180](https://github.com/Senexis/RedM-Native-Suite/pull/180))
+  - The world states example calls its natives by name.
+- native-business, native-fasttravel, native-hud, native-leaderboard, native-lib, native-map, native-objectives, native-satchel, native-tithing, native-weapon-locker: native-lib: shared definition key checks and stale-owner checks ([#181](https://github.com/Senexis/RedM-Native-Suite/pull/181))
+- native-abilities, examples: native-abilities: UI only, every card and slot set by the example ([#184](https://github.com/Senexis/RedM-Native-Suite/pull/184))
+- native-roles, examples: native-roles: UI only, every role, rank and kit item set by the example ([#189](https://github.com/Senexis/RedM-Native-Suite/pull/189))
+- native-lib, native-rewards, examples: native-rewards: UI only, every pass, rank, reward and tile key set by the example ([#190](https://github.com/Senexis/RedM-Native-Suite/pull/190))
+- native-emotes, native-lib, examples: native-emotes: UI only, every press an event, a setter for every wheel field ([#191](https://github.com/Senexis/RedM-Native-Suite/pull/191))
+- native-playstyle, examples: Make native-playstyle UI only: icon handle, playstyle in the example ([#192](https://github.com/Senexis/RedM-Native-Suite/pull/192))
+- native-crafting, examples: Make native-crafting UI only: recipe handles, keys set by the example ([#193](https://github.com/Senexis/RedM-Native-Suite/pull/193))
+- native-weapon-locker, examples: Make native-weapon-locker UI only: moves are events, the example moves ([#194](https://github.com/Senexis/RedM-Native-Suite/pull/194))
+- native-fasttravel, examples: Keep native-fasttravel UI only: no cash, no automatic trip ([#195](https://github.com/Senexis/RedM-Native-Suite/pull/195))
+- native-abilities, native-fasttravel, native-satchel, native-tithing, native-weapon-locker, examples: Set colors by property across the suite ([#196](https://github.com/Senexis/RedM-Native-Suite/pull/196))
+- native-abilities, native-catalog, native-rank, native-roles, native-shop, examples: Same setter forms everywhere: Set(table) on handles, rank bar keys ([#197](https://github.com/Senexis/RedM-Native-Suite/pull/197))
+- native-business, native-fasttravel, native-honor, native-hud, native-leaderboard, native-map, native-objectives, native-quickselect, native-satchel, native-stats, native-translate, examples: Every setter form on the remaining suite APIs ([#198](https://github.com/Senexis/RedM-Native-Suite/pull/198))
+- native-business, native-catalog, native-satchel, native-weapon-locker: A key for every field: catalog, trader menu, satchel, weapon locker ([#199](https://github.com/Senexis/RedM-Native-Suite/pull/199))
+- native-abilities: A key for every field: ability cards and slots ([#200](https://github.com/Senexis/RedM-Native-Suite/pull/200))
+- native-crafting, native-rewards, native-roles: A key for every field: roles, rewards, crafting ([#201](https://github.com/Senexis/RedM-Native-Suite/pull/201))
+- native-emotes, native-rank: A key for every field: emotes, rank ([#202](https://github.com/Senexis/RedM-Native-Suite/pull/202))
+- native-business, native-fasttravel, native-leaderboard, native-quickselect, native-rank: A key for every field: leaderboard, business boards, quick select, fast travel ([#203](https://github.com/Senexis/RedM-Native-Suite/pull/203))
+- native-shop, native-stats, native-translate: A key for every field: stats, translate, shop ([#204](https://github.com/Senexis/RedM-Native-Suite/pull/204))
+- native-abilities, native-business, native-catalog, native-crafting, native-emotes, native-fasttravel, native-honor, native-hud, native-leaderboard, native-lib, native-map, native-objectives, native-playstyle, native-quickselect, native-rank, native-rewards, native-roles, native-satchel, native-shop, native-stats, native-tithing, native-translate, native-weapon-locker: Library settings: defaults in native-lib, Config.library lists only changes ([#205](https://github.com/Senexis/RedM-Native-Suite/pull/205))
+- native-crafting, native-honor, native-leaderboard, native-map, native-quickselect, native-satchel, native-stats, native-weapon-locker, examples: Config that setters cover goes; config-only UI fields get keys ([#206](https://github.com/Senexis/RedM-Native-Suite/pull/206))
+- native-abilities, native-business, native-catalog, native-crafting, native-emotes, native-fasttravel, native-honor, native-hud, native-leaderboard, native-lib, native-map, native-objectives, native-playstyle, native-quickselect, native-rank, native-rewards, native-roles, native-satchel, native-shop, native-stats, native-tithing, native-translate, native-weapon-locker: Library settings get a method each instead of Config.library ([#207](https://github.com/Senexis/RedM-Native-Suite/pull/207))
+- native-abilities, native-business, native-catalog, native-crafting, native-emotes, native-fasttravel, native-leaderboard, native-lib, native-quickselect, native-rewards, native-roles, native-satchel, native-shop, native-stats, native-translate, native-weapon-locker: Library settings are called in config.lua, no library.lua ([#208](https://github.com/Senexis/RedM-Native-Suite/pull/208))
+- native-abilities, native-business, native-catalog, native-crafting, native-emotes, native-fasttravel, native-honor, native-hud, native-leaderboard, native-lib, native-map, native-objectives, native-playstyle, native-quickselect, native-rank, native-rewards, native-roles, native-satchel, native-shop, native-stats, native-tithing, native-translate, native-weapon-locker, examples: One global per resource: namespace tables and a fixed NAME ([#209](https://github.com/Senexis/RedM-Native-Suite/pull/209))
+- native-honor, examples: Honor: in-game set answered, /test_honor removed ([#211](https://github.com/Senexis/RedM-Native-Suite/pull/211))
+- native-rank, examples: Rank: Clear empties the bar, alpha 0-100, /test_rank removed ([#212](https://github.com/Senexis/RedM-Native-Suite/pull/212))
+- native-translate: Translate: page updates empty the rows they leave out ([#213](https://github.com/Senexis/RedM-Native-Suite/pull/213))
+- native-map, examples: Map: cards open on hover and follow the cursor from blip to blip ([#214](https://github.com/Senexis/RedM-Native-Suite/pull/214))
+- native-fasttravel, examples: Fast travel: "All" text block, plain refusal footer, /test_fasttravel removed ([#215](https://github.com/Senexis/RedM-Native-Suite/pull/215))
+- native-leaderboard, native-lib: Leaderboard: app sessions wait for a late app; trace why a screen closed ([#216](https://github.com/Senexis/RedM-Native-Suite/pull/216))
+- native-business, examples: Business: stew texts, trader menu price, test commands removed ([#217](https://github.com/Senexis/RedM-Native-Suite/pull/217))
+- native-crafting: Crafting: load the CAMP text block for tabs, prompts and tips ([#218](https://github.com/Senexis/RedM-Native-Suite/pull/218))
+- native-abilities, examples: Act on the abilities in-game answers ([#219](https://github.com/Senexis/RedM-Native-Suite/pull/219))
+- native-tithing, examples: Tithing: act on the in-game answers ([#220](https://github.com/Senexis/RedM-Native-Suite/pull/220))
+- native-hud, examples: HUD: act on the in-game answers ([#221](https://github.com/Senexis/RedM-Native-Suite/pull/221))
+- native-abilities: Abilities: act on the round 2 answers ([#222](https://github.com/Senexis/RedM-Native-Suite/pull/222))
+- native-crafting: Keep the crafting prompts steady on a tab switch ([#223](https://github.com/Senexis/RedM-Native-Suite/pull/223))
+- native-map: Map: count selects with the panel already open, show job card texts ([#224](https://github.com/Senexis/RedM-Native-Suite/pull/224))
+- native-business, native-fasttravel: Fast travel and business: fall back where RedM has no text ([#225](https://github.com/Senexis/RedM-Native-Suite/pull/225))
+- native-catalog, native-shop: Catalog: open an item's menu over the book ([#226](https://github.com/Senexis/RedM-Native-Suite/pull/226))
+- native-lib, native-stats: Stats: fill the pause menu's Player screens, act on round 1 ([#227](https://github.com/Senexis/RedM-Native-Suite/pull/227))
+- native-business: Business: show the stew line's text on the first board ([#228](https://github.com/Senexis/RedM-Native-Suite/pull/228))
+- native-catalog: Catalog: leave Select and Back to a menu opened over the book ([#229](https://github.com/Senexis/RedM-Native-Suite/pull/229))
+- examples: HUD: remove /test_hud now that its sets are answered ([#230](https://github.com/Senexis/RedM-Native-Suite/pull/230))
+- native-leaderboard, native-lib, examples: Leaderboard: latch the hold key, close standings the pause menu brings back ([#231](https://github.com/Senexis/RedM-Native-Suite/pull/231))
+- native-lib, native-objectives, examples: Objectives: keep timed lines up until the feed is done with them ([#232](https://github.com/Senexis/RedM-Native-Suite/pull/232))
+- native-quickselect, examples: Quick select: tell a weapon taken on release, ignore the closed wheel's events ([#233](https://github.com/Senexis/RedM-Native-Suite/pull/233))
+- native-stats, examples: Stats: add a consumer's builders only once on a late start event ([#234](https://github.com/Senexis/RedM-Native-Suite/pull/234))
+- native-abilities, native-business, native-catalog, native-crafting, native-emotes, native-fasttravel, native-honor, native-hud, native-leaderboard, native-lib, native-map, native-objectives, native-playstyle, native-quickselect, native-rank, native-rewards, native-roles, native-satchel, native-shop, native-stats, native-tithing, native-translate, native-weapon-locker, examples: Move every resource into a resources folder ([#236](https://github.com/Senexis/RedM-Native-Suite/pull/236))

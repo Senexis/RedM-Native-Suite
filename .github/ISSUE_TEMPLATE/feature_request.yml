@@ -1,0 +1,99 @@
+name: Feature request
+description: Suggest a new feature, a new option, or a game UI the suite doesn't cover yet.
+title: "[Request] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! The suite's resources only show the game's own UI, with every part of it changeable from your resource. Requests for more control over a UI, or for a game UI the suite doesn't cover yet, fit best. Game logic such as buying, saving, rewards or cooldowns stays in the resources that use the suite, so it won't be built into it, but the examples can show how to do it.
+
+  - type: dropdown
+    id: resources
+    attributes:
+      label: Resources
+      description: Which resources would the feature change?
+      multiple: true
+      options:
+        - native-lib
+        - native-shop
+        - native-catalog
+        - native-abilities
+        - native-business
+        - native-crafting
+        - native-emotes
+        - native-fasttravel
+        - native-honor
+        - native-hud
+        - native-leaderboard
+        - native-location
+        - native-map
+        - native-objectives
+        - native-playstyle
+        - native-quickselect
+        - native-rank
+        - native-rewards
+        - native-roles
+        - native-satchel
+        - native-stats
+        - native-tithing
+        - native-translate
+        - native-locker
+        - native-wanted
+        - native-huntmap
+        - native-ledger
+        - native-documents
+        - native-minigames
+        - native-bounties
+        - native-missioninfo
+        - native-playermenu
+        - native-inspect
+        - native-fishing
+        - native-camera
+        - native-death
+        - native-lobby
+        - native-hub
+        - native-shelf
+        - The examples (base-demos or an example-* resource)
+        - A new resource for another game UI
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The problem or use case behind the request, such as "I want to show a player's rank in the shop's header, but ...".
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like?
+      description: How you picture the feature working, such as the key, method or event you'd use for it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: game-ui
+    attributes:
+      label: Where the game does it
+      description: When the game itself shows what you'd like (in story mode or Red Dead Online), say where, so it can be matched. Screenshots, a video, or the UI app or scene name help a lot.
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      description: Other ways you tried or thought of, such as a workaround with the current API.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the open and closed issues, and this hasn't been requested yet.
+          required: true
+        - label: I checked the documentation, and the current API can't do this yet.
+          required: true

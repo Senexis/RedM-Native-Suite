@@ -1,0 +1,33 @@
+/* The beta banners (BetaBanner.vue for a page, Beta.vue for a section) */
+.beta-banner {
+    margin: 16px 0 24px;
+    padding: 8px 16px;
+    border: 1px solid var(--vp-c-warning-2);
+    border-left-width: 4px;
+    border-radius: 8px;
+    background-color: var(--vp-c-warning-soft);
+    color: var(--vp-c-text-1);
+    font-size: 14px;
+    line-height: 24px;
+}
+
+.beta-banner p {
+    margin: 4px 0;
+}
+
+.beta-banner .beta-banner-title {
+    font-weight: 600;
+    color: var(--vp-c-warning-1);
+}
+
+/* On a resource's home page, the banner sits above the hero, as wide as the hero's text */
+.VPHome > .beta-banner {
+    max-width: 1152px;
+    margin: 24px auto 0;
+}
+
+@media (max-width: 1199px) {
+    .VPHome > .beta-banner {
+        margin: 24px 24px 0;
+    }
+}
